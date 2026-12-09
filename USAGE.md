@@ -1,5 +1,7 @@
 # Usage and statistical specification
 
+For the distinction between the public toolkit and the analysis reported in the thesis, see the [README](README.md#how-this-repository-relates-to-the-thesis).
+
 ## 1. Input contract
 
 Use UTF-8 comma-separated CSV, one token per row. Blank/NA/NaN/undefined/--undefined-- measurements are missing, never zero-filled. UTF-8 BOM is supported without forcing a machine-specific locale. Identifier strings (including leading zeros) are retained. Duplicate column names, conflicting canonical/legacy aliases, nonnumeric or infinite measurements are rejected. Different optional columns across files are filled with missing values explicitly.
@@ -109,7 +111,7 @@ On exit, use the printed file/interval or progress log as a resume position. To 
 
 ## 8. Tests, licensing and method references
 
-Run `Rscript run_tests.R [Praat_executable]` from the root. The suite writes local TEST_RESULTS.csv and TEST_SESSION.txt and uses temporary synthetic fixtures. It does not read or modify participant data. See REVIEW_REPORT.md for tests actually executed and limits. Regenerate synthetic CSV with `Rscript generate_synthetic.R`; its seed is fixed and every token is marked synthetic.
+Run `Rscript run_tests.R [Praat_executable]` from the root. The suite writes local TEST_RESULTS.csv and TEST_SESSION.txt and uses temporary synthetic fixtures. It does not read or modify participant data. Regenerate synthetic CSV with `Rscript generate_synthetic.R`; its seed is fixed and every token is marked synthetic.
 
 MIT: LICENSE. No real participant data are licensed or distributed here.
 
