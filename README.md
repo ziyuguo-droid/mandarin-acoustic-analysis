@@ -1,6 +1,18 @@
 # Mandarin Acoustic Analysis Toolkit
 
-Praat and R utilities for a repeated-measures phonetics study comparing Mandarin *bu* in **sentential negation (SN)** and **negative potential complements (NPC)**.
+A companion toolkit for my MA phonetics study comparing the Mandarin negator *bu* in **sentential negation (SN)** and **negative potential complements (NPC)**. The toolkit shows how I review speech annotations in Praat and use R to check acoustic measurements, model duration and fundamental frequency (F0), and visualise F0 contours.
+
+## Example: F0 contour from a synthetic token
+
+This illustration uses the ten F0 bins from `SYNTHETIC_S05_01_SN_B01` in the [example dataset](synthetic_measurements.csv), rounded to two decimals. It demonstrates the data format using simulated measurements. The plotting script below summarises contours across speakers.
+
+```mermaid
+xychart-beta
+    title "Synthetic data — demonstration only"
+    x-axis "Position in vowel (%)" [5, 15, 25, 35, 45, 55, 65, 75, 85, 95]
+    y-axis "F0 (semitones relative to reference)" -1 --> 5
+    line [3.82, 3.39, 2.85, 2.44, 1.99, 1.77, 1.30, 0.91, 0.45, -0.03]
+```
 
 ## Scope
 
@@ -23,11 +35,9 @@ Run from a local checkout (use a NEW output directory for each run):
 ```sh
 Rscript analyze_acoustics.R synthetic_measurements.csv results/demo --block
 Rscript plot_f0_contours.R synthetic_measurements.csv results/contours
-# Optional sensitivity analyses, without replacing the original-scale models:
-Rscript analyze_acoustics.R synthetic_measurements.csv results/log_demo --block --log-duration
-# Study-specific legacy CSV folder:
-Rscript analyze_acoustics.R path/to/S results/study --block
 ```
+
+See [USAGE.md](USAGE.md) for additional options, including log-duration sensitivity analyses and folder-based inputs.
 
 Open `check_textgrids.praat` in Praat, run it and choose the folder/tier/resume position. Leave `Test_actions` at `none` for manual use. Original matching WAV/TextGrid files remain unchanged; snapshots, reviewed copies and progress logs go into `reviewed/`. Resume editing from a reviewed copy by placing it alongside a matching WAV **copy** in a separate working folder. See [USAGE.md](USAGE.md).
 
